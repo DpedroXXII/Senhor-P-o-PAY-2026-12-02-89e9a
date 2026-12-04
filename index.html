@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Senhor Pão Recompensas — Clube da Padaria</title>
+    <meta
+      name="description"
+      content="Clube Senhor Pão Recompensas — acumule pontos a cada visita, apresente seu QR Code no caixa e troque por pães, cafés e delícias da padaria."
+    />
+    <meta property="og:title" content="Senhor Pão Recompensas — Clube da Padaria" />
+    <meta
+      property="og:description"
+      content="Clube Senhor Pão Recompensas — acumule pontos a cada visita, apresente seu QR Code no caixa e troque por pães, cafés e delícias da padaria."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#B80F0E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Senhor Pão" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/assets/aistudio/image_ea0fda5c.png" />
+  </head>
+  <body class="bg-[#FFF4E6] text-[#26140D] antialiased selection:bg-[#FDE4CE] selection:text-[#B80F0E]">
+    <div id="root"></div>
+    <script>
+      (function () {
+        try {
+          if (!('serviceWorker' in navigator)) return;
+          var isDevPreview =
+            location.hostname === 'localhost' ||
+            location.hostname === '127.0.0.1' ||
+            location.hostname.indexOf('ais-dev-') === 0;
+          var cleanLegacy = function () {
+            if (!('caches' in window)) return Promise.resolve(false);
+            return caches.keys().then(function (keys) {
+              var hasLegacy = keys.some(function (k) {
+                return k === 'senhor-pao-pay-v1' || (isDevPreview && k.indexOf('senhor-pao') === 0);
+              });
+              if (!hasLegacy) return false;
+              return Promise.all(keys.map(function (k) { return caches.delete(k); })).then(function () {
+                return true;
+              });
+            });
+          };
+          Promise.all([
+            cleanLegacy(),
+            isDevPreview
+              ? navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  if (!regs.length) return false;
+                  return Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+                    return true;
+                  });
+                })
+              : Promise.resolve(false),
+          ]).then(function (results) {
+            if ((results[0] || results[1]) && !sessionStorage.getItem('sp_sw_healed_v2')) {
+              sessionStorage.setItem('sp_sw_healed_v2', '1');
+              location.reload();
+            }
+          }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

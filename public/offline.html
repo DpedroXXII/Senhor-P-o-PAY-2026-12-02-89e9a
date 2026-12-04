@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E87428" />
+    <title>Sem conexão — Padaria Senhor Pão</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      :root {
+        --bg: #FFFDFB;
+        --surface: #FFFFFF;
+        --surface-soft: #FFF9F4;
+        --border: #FDE9D9;
+        --border-warm: #F9DFCA;
+        --ink: #1F1A17;
+        --muted: #7D5E4C;
+        --accent: #E87428;
+        --accent-dark: #D4611B;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 420px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 32px 26px;
+        text-align: center;
+        box-shadow: 0 14px 34px rgba(232, 116, 40, 0.08);
+      }
+      .brand {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        border-radius: 20px;
+        background: #FFF5EC;
+        border: 1px solid var(--border-warm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: #FFF5EC;
+        border: 1px solid var(--border-warm);
+        color: #C95816;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      p {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin-bottom: 20px;
+      }
+      .info {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      .info strong {
+        color: var(--ink);
+        display: block;
+        margin-bottom: 2px;
+      }
+      .btn {
+        width: 100%;
+        height: 48px;
+        border: 0;
+        border-radius: 16px;
+        background: linear-gradient(90deg, #F0873E, #D4611B);
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -4px rgba(232, 116, 40, 0.4);
+      }
+      .btn:active {
+        transform: scale(0.99);
+      }
+      .status {
+        margin-top: 12px;
+        font-size: 11.5px;
+        color: #B8450B;
+        min-height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <div class="brand">
+          <img src="/icon.svg" alt="Padaria Senhor Pão" />
+        </div>
+        <div class="pill">Sem conexão • Modo Offline</div>
+        <h1>Você está sem internet</h1>
+        <p>
+          Não foi possível conectar ao Clube Senhor Pão agora. Assim que sua
+          internet voltar, seus Pontos Pão e cupons aparecerão normalmente.
+        </p>
+        <div class="info">
+          <strong>Padaria Senhor Pão — Parnaíba - PI</strong>
+          Av. São Sebastião, 4406 - Frei Higino<br />
+          Todos os dias, das 06h às 21h20 • (86) 98802-1214
+        </div>
+        <button class="btn" type="button" onclick="retry()">
+          Tentar reconectar
+        </button>
+        <div id="status" class="status" role="status"></div>
+      </section>
+    </main>
+    <script>
+      function retry() {
+        var el = document.getElementById('status');
+        if (navigator.onLine) {
+          el.textContent = 'Conexão restaurada! Recarregando...';
+          window.location.href = '/';
+        } else {
+          el.textContent = 'Ainda sem sinal. Verifique seu Wi-Fi ou dados móveis.';
+        }
+      }
+      window.addEventListener('online', function () {
+        window.location.href = '/';
+      });
+    </script>
+  </body>
+</html>

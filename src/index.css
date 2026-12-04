@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-surface: #FFF6E8;
+  --color-surface-dim: #F6DFC2;
+  --color-surface-bright: #FFFBF5;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FDF5EA;
+  --color-surface-container: #FDF2E2;
+  --color-surface-container-high: #F7E4CA;
+  --color-surface-container-highest: #ECCD99;
+  --color-on-surface: #3F120C;
+  --color-on-surface-variant: #5A2918;
+  --color-inverse-surface: #3F120C;
+  --color-inverse-on-surface: #FFFBF5;
+  --color-outline: #7A4F38;
+  --color-outline-variant: #ECCD99;
+  --color-primary: #EC0908;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #D20506;
+  --color-on-primary-container: #9E0303;
+  --color-primary-fixed: #FFF4CC;
+  --color-primary-fixed-dim: #F2CE91;
+  --color-secondary: #B50404;
+  --color-secondary-container: #FFD100;
+  --color-on-secondary-container: #7A0404;
+  --color-secondary-fixed: #FFF8D6;
+  --color-secondary-fixed-dim: #FFE066;
+  --color-on-secondary-fixed-variant: #8C5800;
+  --color-tertiary: #10B981;
+  --color-error: #DC2626;
+  --color-error-container: #FEF2F2;
+}
+
+:root {
+  /* Senhor Pão Recompensas — Cores Oficiais da Logo (Vermelho Vivo, Amarelo Ouro e Pergaminho Creme) */
+  --sp-crimson: #EC0908;
+  --sp-crimson-deep: #B50404;
+  --sp-primary: #EC0908;
+  --sp-primary-hover: #D20506;
+  --sp-primary-deep: #9E0303;
+  --sp-primary-soft: #FDF2E2;
+  --sp-primary-border: #ECCD99;
+
+  --sp-gold: #FFD100;
+  --sp-gold-soft: #FFF4CC;
+  --sp-gold-ink: #8C5800;
+
+  --sp-ground: #FCECD7;
+  --sp-card: #FFFBF5;
+  --sp-container: #FDF2E2;
+  --sp-border: #ECCD99;
+  --sp-graphite: #3F120C;
+  --sp-graphite-hover: #4E160F;
+  --sp-text-secondary: #5A2918;
+  --sp-text-muted: #7A4F38;
+
+  --sp-success: #10B981;
+  --sp-success-ink: #047857;
+  --sp-success-soft: #ECFDF5;
+  --sp-error: #DC2626;
+  --sp-error-soft: #FEF2F2;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--sp-ground);
+    color: var(--sp-graphite);
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    line-height: 1.18;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+    line-height: 1.24;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.022em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.tabular-nums {
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle bakery pattern for hero surfaces */
+.sp-hero-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Unified Senhor Pão warm cream parchment background across all pages */
+.sp-page-bg {
+  background-color: #FCECD7;
+  background-image:
+    radial-gradient(circle at 18% 12%, #FFF9F0 0%, rgba(252, 236, 215, 0.72) 48%, rgba(246, 223, 194, 0.95) 100%),
+    radial-gradient(circle at 88% 12%, rgba(255, 209, 0, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 12% 86%, rgba(236, 9, 8, 0.05) 0%, transparent 45%);
+}
+
+@keyframes qr-scan-beam {
+  0%,
+  100% {
+    transform: translateY(-58px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(58px);
+    opacity: 1;
+  }
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-qr-beam {
+  animation: qr-scan-beam 3s ease-in-out infinite;
+}
+
+.animate-view-enter {
+  animation: view-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-qr-beam,
+  .animate-view-enter,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+}
